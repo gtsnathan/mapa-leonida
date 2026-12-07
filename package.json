@@ -1,0 +1,13 @@
+{
+  "name": "mapa-leonida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mapa de Leonida — mapa interativo de colecionáveis e segredos do GTA 6",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
