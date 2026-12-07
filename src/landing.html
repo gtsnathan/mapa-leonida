@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Leonida</title>
+<meta name="description" content="Mapa interativo em português para completar o GTA 6: cartas, flamingos, WAiNK, OVNI, fantasmas e segredos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cartão-postal de praia que vende um guia de bolso, direto e animado
+   IDEA: folheto turístico "Visit Leonida" com um mapa dobrável cheio de alfinetes
+   PICTURE: mapa desenhado (ilha estilizada) com pinos coloridos por categoria
+   COLOUR and TYPE: mar teal, areia, rosa flamingo; Oswald condensada + Inter
+   LAYOUT: faixa do mar com título e o mapa; depois conteúdo, compra e login */
+:root{color-scheme:light dark;--bg:light-dark(#f4fbfd,#06202a);--ink:light-dark(#0b2a35,#e6f6fb);--sea:#16a3c4;--deep:#0c6f8a;--pink:#ff4f8b;--sand:#f3d9a4;--card:light-dark(#fff,#0d3240);--mut:light-dark(#4d6b76,#9cc3cf);--line:light-dark(#d4e8ef,#1b4a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,#1fb4d6,#0c7f9d 70%);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.kick{font-weight:600;opacity:.9;margin:0 0 10px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero h1 b{color:var(--sand)}
+.hero p.lead{font-size:18px;max-width:34em;margin:14px 0 22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:0;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.price{font:700 22px/1 Oswald,sans-serif}
+.price small{font:400 14px Inter,sans-serif;opacity:.85}
+.art{align-self:end}
+.art svg{display:block;width:100%;height:auto;max-height:440px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.art svg{max-height:300px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">Guia em português para o GTA 6</p>
+      <h1>Mapa de <b>Leonida</b></h1>
+      <p class="lead">Todos os colecionáveis e segredos de Leonida num mapa só, feito para o celular. Marque o que já achou e veja só o que falta.</p>
+      <div class="cta">
+        <a class="btn pink" href="#comprar">Comprar acesso</a>
+        <span class="price">R$ {{PRICE}} <small>· pagamento único no Pix</small></span>
+      </div>
+      <p style="margin:14px 0 0"><a href="#entrar" style="color:#fff">Já comprei: entrar</a></p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 420">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fbf7a"/><stop offset="1" stop-color="#2f8a55"/></linearGradient></defs>
+        <path d="M200 20c70 0 130 50 140 120 8 60-20 110-30 160-10 50-40 90-100 100-50 8-110-10-140-60-26-44-20-100-30-150-10-60 20-120 70-150 26-14 56-20 90-20z" fill="#0a6a84" opacity=".35" transform="translate(8 12)"/>
+        <path d="M200 20c70 0 130 50 140 120 8 60-20 110-30 160-10 50-40 90-100 100-50 8-110-10-140-60-26-44-20-100-30-150-10-60 20-120 70-150 26-14 56-20 90-20z" fill="url(#g)" stroke="#f3d9a4" stroke-width="6"/>
+        <path d="M270 210c30 10 40 40 30 70-14 30-50 40-80 30" fill="none" stroke="#e8f4f2" stroke-width="18" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="250" cy="150" rx="34" ry="28" fill="#48b8d4"/>
+        <path d="M150 380c40 20 90 22 130 10" stroke="#f3d9a4" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/>
+        <g font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">
+          <g transform="translate(150 120)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#ff4f8b" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" fill="#ff4f8b">C</text></g>
+          <g transform="translate(290 260)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#ff8fb8" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" fill="#ff8fb8">F</text></g>
+          <g transform="translate(120 250)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#5be35b" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" font-size="8" fill="#2f8a55">ET</text></g>
+          <g transform="translate(220 320)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#8e8ab8" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" fill="#8e8ab8">?</text></g>
+          <g transform="translate(240 80)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#00b894" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" fill="#00b894">W</text></g>
+          <g transform="translate(180 200)"><path d="M0 26C0 26-14 10-14 0a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="#c0392b" stroke="#fff" stroke-width="2.5"/><circle r="8" fill="#fff"/><text y="4" fill="#c0392b">★</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.item b{display:block;font:700 30px/1 Oswald,sans-serif;color:var(--deep)}
+:root[data-theme=dark] .item b{color:#5fd0ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .item b{color:#5fd0ec}}
+.item span{color:var(--mut);font-size:15px}
+h2{font-size:clamp(28px,4vw,40px)}
+.steps{counter-reset:s;display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:46px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center}
+</style>
+<section class="band"><div class="wrap">
+  <h2>O que tem no mapa</h2>
+  <div class="grid">
+    <div class="item"><b>479</b><span>cartas colecionáveis das 18 coleções, com a loja ou o lugar de cada uma</span></div>
+    <div class="item"><b>114</b><span>flamingos de cocaína, com dicas de onde procurar</span></div>
+    <div class="item"><b>89</b><span>pontos do WAiNK: marcos, curiosidades e esculturas</span></div>
+    <div class="item"><b>OVNI</b><span>as 3 partes da missão do ET e a casa do OVNI</span></div>
+    <div class="item"><b>Terror</b><span>fantasma da estrada, navio fantasma, hotel Silent Hill, Pennywise</span></div>
+    <div class="item"><b>+60</b><span>segredos, saltos, meditações e naufrágios</span></div>
+  </div>
+  <ol class="steps">
+    <li><b>Pague R$ {{PRICE}} no Pix.</b> O acesso é liberado na hora, sem cadastro de senha.</li>
+    <li><b>Carregue a imagem do mapa oficial.</b> Use a imagem do pôster "The Great State of Leonida". O app coloca os pontos em cima dela. A imagem não vem com o acesso.</li>
+    <li><b>Toque em "Encontrei"</b> em cada item. Seu progresso fica salvo e dá para esconder o que já achou.</li>
+  </ol>
+</div></section>
+
+<style>
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h2{font-size:28px;margin-bottom:6px}
+.panel p{margin:6px 0 14px;color:var(--mut)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
+input:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.panel .btn{width:100%;margin-top:12px}
+.btn.sea{background:var(--sea);color:#fff}
+.msg{min-height:22px;margin-top:10px;font-size:14px}
+.msg.err{color:#d63031}.msg.ok{color:#00a86b}
+.pix{display:none;text-align:center}
+.pix img{width:220px;height:220px;max-width:100%;image-rendering:pixelated;background:#fff;border-radius:12px;padding:8px}
+.pix textarea{width:100%;height:72px;font:12px/1.3 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);resize:none;margin-top:10px}
+.wait{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pink);animation:p 1s ease-in-out infinite}
+@keyframes p{50%{opacity:.25}}
+.hide{display:none}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap panels">
+  <div class="panel" id="comprar">
+    <h2>Comprar acesso</h2>
+    <p>R$ {{PRICE}}, pagamento único no Pix. Vale para 1 aparelho por vez.</p>
+    <form id="buyForm" novalidate>
+      <label for="buyEmail">Seu e-mail</label>
+      <input id="buyEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
+      <button class="btn pink" type="submit" id="buyBtn">Gerar Pix</button>
+      <div class="msg" id="buyMsg" role="status"></div>
+    </form>
+    <div class="pix" id="pixBox">
+      <img id="pixImg" alt="QR Code do Pix">
+      <label for="pixCode" style="text-align:left">Pix copia e cola</label>
+      <textarea id="pixCode" readonly></textarea>
+      <button class="btn sea" type="button" id="copyBtn">Copiar código Pix</button>
+      <div class="wait"><span class="dot"></span><span id="waitTxt">Aguardando o pagamento…</span></div>
+      <p style="font-size:13px">Pague no app do seu banco. Assim que o Pix cair, o mapa abre aqui sozinho. Não feche esta página.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="entrar">
+    <h2>Já comprei</h2>
+    <p>Mandamos um código para o e-mail da compra. Entrar num aparelho novo tira o acesso do aparelho anterior.</p>
+    <form id="loginForm" novalidate>
+      <label for="loginEmail">E-mail da compra</label>
+      <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
+      <button class="btn sea" type="submit" id="sendBtn">Receber código</button>
+    </form>
+    <form id="codeForm" class="hide" novalidate>
+      <label for="code">Código de 6 números</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+      <button class="btn pink" type="submit" id="codeBtn">Entrar</button>
+      <button class="btn" type="button" id="backBtn" style="background:none;color:var(--mut)">Usar outro e-mail</button>
+    </form>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </div>
+</div></section>
+
+<style>
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 36px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:760px">
+  <h2 style="margin-bottom:10px">Dúvidas</h2>
+  <details><summary>Os pontos ficam no lugar exato?</summary><p>Cada pino fica no bairro, na loja ou no ponto citado pelos guias. Chegando lá, use o Focus do jogo para achar o item.</p></details>
+  <details><summary>Preciso ter a imagem do mapa?</summary><p>Sim. O mapa oficial é da Rockstar e não vem com o acesso. Você carrega a imagem do pôster "The Great State of Leonida" no seu aparelho e ela fica salva só nele.</p></details>
+  <details><summary>Posso usar em outro celular?</summary><p>O acesso funciona em 1 aparelho por vez. Ao entrar num aparelho novo, o anterior perde o acesso. São até 2 trocas a cada 30 dias.</p></details>
+  <details><summary>É pagamento único?</summary><p>Sim. Você paga uma vez e o acesso não vence.</p></details>
+</div></section>
+<footer>Feito por fã. Sem ligação com a Rockstar Games ou a Take-Two. GTA e Grand Theft Auto são marcas dos seus donos.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),credentials:'same-origin'}).then(async r=>({ok:r.ok,status:r.status,d:await r.json().catch(()=>({}))}));
+const msg=(el,t,ok)=>{el.textContent=t||'';el.className='msg '+(t?(ok?'ok':'err'):'')};
+let poll=null;
+
+$('buyForm').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('buyEmail').value.trim();
+  if(!email.includes('@')){msg($('buyMsg'),'Digite um e-mail válido.');return}
+  $('buyBtn').disabled=true;msg($('buyMsg'),'Gerando Pix…',true);
+  try{
+    const r=await post('/api/checkout',{email});
+    if(r.d.already){msg($('buyMsg'),r.d.error);$('loginEmail').value=email;$('entrar').scrollIntoView({behavior:'smooth'});return}
+    if(!r.ok){msg($('buyMsg'),r.d.error||'Não deu para gerar o Pix.');return}
+    if(r.d.qrImage)$('pixImg').src='data:image/png;base64,'+r.d.qrImage;else $('pixImg').style.display='none';
+    $('pixCode').value=r.d.qr;$('buyForm').style.display='none';$('pixBox').style.display='block';
+    const id=r.d.id;let n=0;
+    poll=setInterval(async()=>{
+      n++;if(n>360){clearInterval(poll);$('waitTxt').textContent='O Pix venceu. Recarregue a página para gerar outro.';return}
+      try{const s=await fetch('/api/checkout/status?id='+encodeURIComponent(id),{credentials:'same-origin'}).then(r=>r.json());
+        if(s.status==='approved'){clearInterval(poll);$('waitTxt').textContent='Pagamento confirmado! Abrindo o mapa…';setTimeout(()=>location.reload(),600)}
+        else if(['rejected','cancelled','expired'].includes(s.status)){clearInterval(poll);$('waitTxt').textContent='O Pix não foi concluído. Recarregue a página para tentar de novo.'}
+      }catch(err){}
+    },5000);
+  }finally{$('buyBtn').disabled=false}
+});
+$('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('pixCode').value);$('copyBtn').textContent='Copiado ✓'}
+  catch(err){$('pixCode').select();$('copyBtn').textContent='Selecionado: copie manualmente'}
+});
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('loginEmail').value.trim();
+  if(!email.includes('@')){msg($('loginMsg'),'Digite um e-mail válido.');return}
+  $('sendBtn').disabled=true;msg($('loginMsg'),'Enviando…',true);
+  const r=await post('/api/login/start',{email});$('sendBtn').disabled=false;
+  if(!r.ok){msg($('loginMsg'),r.d.error||'Não deu para enviar.');return}
+  msg($('loginMsg'),'Código enviado para '+email+'. Olhe também no spam.',true);
+  if(r.d.devCode)$('code').value=r.d.devCode;
+  $('loginForm').classList.add('hide');$('codeForm').classList.remove('hide');$('code').focus();
+});
+$('codeForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('codeBtn').disabled=true;
+  const r=await post('/api/login/verify',{email:$('loginEmail').value.trim(),code:$('code').value});
+  $('codeBtn').disabled=false;
+  if(!r.ok){msg($('loginMsg'),r.d.error||'Não deu para entrar.');return}
+  msg($('loginMsg'),'Tudo certo! Abrindo o mapa…',true);setTimeout(()=>location.reload(),400);
+});
+$('backBtn').addEventListener('click',()=>{$('codeForm').classList.add('hide');$('loginForm').classList.remove('hide');msg($('loginMsg'),'')});
+}
+</script>
+</body>
+</html>

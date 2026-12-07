@@ -1,6 +1,25 @@
 name = "mapa-leonida"
+main = "src/index.js"
 compatibility_date = "2025-06-01"
 
-[assets]
-directory = "./public"
-not_found_handling = "single-page-application"
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+PRICE = "9.99"
+# Trocas de aparelho permitidas a cada 30 dias (o acesso fica em 1 aparelho por vez)
+MAX_DEVICE_CHANGES = "2"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mapa-leonida-db"
+database_id = "COLE_AQUI_O_ID_DO_D1"
+
+# Segredos (Cloudflare > Worker > Settings > Variables and Secrets):
+#   MP_ACCESS_TOKEN    token de produção do Mercado Pago (APP_USR-...)
+#   MP_WEBHOOK_SECRET  assinatura secreta do webhook (opcional, recomendado)
+#   BREVO_API_KEY      chave da API da Brevo, para enviar o código por e-mail
+#   MAIL_FROM          e-mail remetente verificado na Brevo
+#   ADMIN_TOKEN        senha sua para liberar acesso manualmente

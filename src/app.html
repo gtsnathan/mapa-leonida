@@ -214,7 +214,7 @@ function showMenu(){
   open(`<h2>Seu progresso</h2>${rows}
   <div class="btns"><button class="btn ${hideDone?'pri':''}" data-act="hidedone">${hideDone?'Mostrando só o que falta ✓':'Esconder o que já achei'}</button><button class="btn sea" data-act="load">${img.hidden?'Carregar meu mapa':'Trocar imagem do mapa'}</button><button class="btn" data-act="export">Copiar backup</button><button class="btn" data-act="import">Restaurar backup</button></div>
   <p class="note">Totais e locais vindos de guias da comunidade (dez/2026). Os pinos ficam no bairro ou estabelecimento citado: chegando lá, procure com o Focus. O progresso fica salvo neste navegador; use "Copiar backup" para guardar em outro lugar.</p>
-  <button class="btn" data-act="close">Fechar</button>`);
+  <div class="btns"><button class="btn" data-act="logout">Sair desta conta</button><button class="btn" data-act="close">Fechar</button></div>`);
 }
 function showImport(){
   open(`<h2>Restaurar backup</h2><label for="ij">Cole aqui o texto do backup</label><textarea class="fld" id="ij"></textarea>
@@ -238,6 +238,7 @@ sheet.addEventListener('click',async e=>{
   if(a==='hidedone'){hideDone=hideDone?0:1;set('l6_hd',hideDone);refresh();showMenu()}
   if(a==='export'){const t=JSON.stringify({done,mine});try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(err){open(`<h2>Backup</h2><p class="note">Copie o texto abaixo:</p><textarea class="fld" readonly>${esc(t)}</textarea><div class="btns"><button class="btn" data-act="close">Fechar</button></div>`)}}
   if(a==='import')showImport();
+  if(a==='logout'){try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'})}catch(err){}location.reload()}
   if(a==='doimport'){try{const o=JSON.parse(document.getElementById('ij').value);
       if(o.done&&typeof o.done==='object')done=o.done;if(Array.isArray(o.mine))mine=o.mine.filter(m=>m&&typeof m.x==='number'&&typeof m.y==='number').map(m=>({...m,id:String(m.id)}));
       set('l6_done',done);set('l6_mine',mine);refresh();close()}catch(err){document.getElementById('imsg').textContent='Esse texto não é um backup válido.'}}
